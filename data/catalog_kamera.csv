@@ -1,0 +1,8 @@
+camera_id,nama,tipe,resolusi_mp,sensor_besar,lensa_ganti,cetak_instan,layar_selfie,ramah_pemula,tampilan_vintage,harga_6jam,harga_1hari,biaya_paket_cetak,jumlah_unit,sumber_spesifikasi,sumber_harga,catatan
+cam-m10,Canon EOS M10,mirrorless,18.0,1,1,0,1,0,0,50000,90000,0,2,publik_perlu_verifikasi,pricelist_pemilik,2 unit (putih & hitam)
+cam-xa3,Fujifilm X-A3,mirrorless,24.2,1,1,0,1,0,0,50000,90000,0,1,publik_perlu_verifikasi,pricelist_pemilik,unit baru sejak Okt 2026; jumlah unit asumsi 1
+cam-ixus230,Canon IXUS 230 HS,digicam,12.1,0,0,0,0,1,1,45000,45000,0,1,publik_perlu_verifikasi,pricelist_pemilik,sewa per 24 jam (tidak ada paket 6 jam); jumlah unit asumsi 1
+cam-ixus125,Canon IXUS 125 HS,digicam,16.1,0,0,0,0,1,1,45000,45000,0,1,publik_perlu_verifikasi,pricelist_pemilik,sewa per 24 jam (tidak ada paket 6 jam); jumlah unit asumsi 1
+cam-w810,Sony Cyber-shot DSC-W810,digicam,20.1,0,0,0,0,1,1,40000,40000,0,1,publik_perlu_verifikasi,pricelist_pemilik,masih disewakan (dikonfirmasi pemilik)
+cam-coolpix,Nikon Coolpix S6400,digicam,16.0,0,0,0,0,1,1,45000,45000,0,1,publik_perlu_verifikasi,pricelist_pemilik,masih disewakan (dikonfirmasi pemilik)
+cam-instaxevo,Fujifilm Instax Mini Evo,instan,4.9,0,0,1,0,1,1,50000,50000,125000,1,publik_perlu_verifikasi,pricelist_pemilik,bundling + paper isi 10 = 175K (biaya_paket_cetak = 175K - 50K)

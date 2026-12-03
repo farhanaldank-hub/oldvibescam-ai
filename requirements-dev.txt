@@ -1,0 +1,10 @@
+# Untuk training, membuat data, dan pengujian
+-r requirements.txt
+openpyxl==3.1.5
+tabulate==0.10.0
+pytest==9.1.1
+httpx==0.29.0
+matplotlib==3.11.2
+nbformat
+nbclient
+ipykernel
