@@ -174,3 +174,19 @@ def test_llm_explain_requires_all_ids():
     full = '{"alasan": [{"camera_id": "cam-m10", "teks": "a"}, {"camera_id": "cam-xa3", "teks": "b"}]}'
     assert _client_with(part).explain({}, items) is None
     assert _client_with(full).explain({}, items) == {"cam-m10": "a", "cam-xa3": "b"}
+
+
+def test_root_redirects_to_docs(client):
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code in (302, 307) and r.headers["location"] == "/docs"
+
+
+def test_explain_receives_formatted_price(client):
+    seen = {}
+
+    def capture(items):
+        seen["items"] = items
+        return {i["camera_id"]: "ok" for i in items}
+    STATE["llm"] = FakeLLM(explain=capture)
+    client.post("/api/v1/recommend", json={"kebutuhan": KEB})
+    assert all(i["harga_teks"].startswith("Rp") and "." in i["harga_teks"] for i in seen["items"])

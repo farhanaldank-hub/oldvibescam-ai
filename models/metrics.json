@@ -1,24 +1,53 @@
 {
-  "labels": "gabungan",
-  "version": "rf-rekayasa-gabungan-20261202",
+  "labels": "ds",
+  "version": "rf-rekayasa-dsae-20261208",
   "terpilih": {
     "model": "Random Forest",
-    "fitur": "rekayasa"
+    "fitur": "rekayasa",
+    "data_latih": "DS+AE"
   },
   "hasil": [
     {
+      "data_latih": "-",
       "model": "Baseline: acak",
       "fitur": "-",
-      "precision@3": 0.49516908212560384,
-      "hit@1": 0.4057971014492754,
-      "ndcg@3": 0.45656868570697795,
-      "top3_di_atas_budget": 0.2958333333333334,
-      "roc_auc": 0.5540841033750061,
-      "f1": 0.38317757009345793
+      "uji": "uji_DS",
+      "precision@3": 0.4350152905198777,
+      "hit@1": 0.3165137614678899,
+      "ndcg@3": 0.38861151897724006,
+      "top3_di_atas_budget": 0.21783625730994155,
+      "roc_auc": 0.5070214445825885,
+      "f1": 0.39263803680981596
     },
     {
+      "data_latih": "-",
       "model": "Baseline: paling populer",
       "fitur": "-",
+      "uji": "uji_DS",
+      "precision@3": 0.34097859327217117,
+      "hit@1": 0.20642201834862386,
+      "ndcg@3": 0.29729456956305306,
+      "top3_di_atas_budget": 0.40643274853801176,
+      "roc_auc": 0.4561343485402619,
+      "f1": 0.39378969654199014
+    },
+    {
+      "data_latih": "-",
+      "model": "Baseline: acak",
+      "fitur": "-",
+      "uji": "uji_AE",
+      "precision@3": 0.463768115942029,
+      "hit@1": 0.34782608695652173,
+      "ndcg@3": 0.40836562920094877,
+      "top3_di_atas_budget": 0.28750000000000003,
+      "roc_auc": 0.505822668050271,
+      "f1": 0.35514018691588783
+    },
+    {
+      "data_latih": "-",
+      "model": "Baseline: paling populer",
+      "fitur": "-",
+      "uji": "uji_AE",
       "precision@3": 0.5241545893719808,
       "hit@1": 0.30434782608695654,
       "ndcg@3": 0.4452608203796611,
@@ -27,43 +56,204 @@
       "f1": 0.37687366167023556
     },
     {
+      "data_latih": "AE",
       "model": "Logistic Regression",
       "fitur": "dasar",
+      "uji": "uji_DS",
+      "precision@3": 0.44954128440366975,
+      "hit@1": 0.44036697247706424,
+      "ndcg@3": 0.4430166081417761,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.5702924921273061,
+      "f1": 0.34005037783375314,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "AE",
+      "model": "Logistic Regression",
+      "fitur": "dasar",
+      "uji": "uji_AE",
       "precision@3": 0.5845410628019323,
       "hit@1": 0.5362318840579711,
-      "ndcg@3": 0.5729090039706847,
+      "ndcg@3": 0.5520380875059003,
       "top3_di_atas_budget": 0.1416666666666667,
-      "roc_auc": 0.6724646274974881,
-      "f1": 0.4495114006514658,
-      "cv_roc_auc": 0.74522130445702,
+      "roc_auc": 0.6643936024773105,
+      "f1": 0.4234527687296417,
       "param_terbaik": {
         "C": 10.0
       }
     },
     {
+      "data_latih": "AE",
       "model": "Logistic Regression",
       "fitur": "rekayasa",
-      "precision@3": 0.8816425120772946,
-      "hit@1": 0.8840579710144928,
-      "ndcg@3": 0.8791622203135047,
-      "top3_di_atas_budget": 0.1416666666666667,
-      "roc_auc": 0.9195203505130867,
-      "f1": 0.7768115942028986,
-      "cv_roc_auc": 0.9402874295978612,
+      "uji": "uji_DS",
+      "precision@3": 0.7003058103975536,
+      "hit@1": 0.6559633027522935,
+      "ndcg@3": 0.681273207561906,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.7773674801027307,
+      "f1": 0.5573440643863179,
       "param_terbaik": {
         "C": 10.0
       }
     },
     {
+      "data_latih": "AE",
+      "model": "Logistic Regression",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.9396135265700483,
+      "hit@1": 0.855072463768116,
+      "ndcg@3": 0.8896037447429759,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.9149412791751083,
+      "f1": 0.7368421052631579,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "AE",
       "model": "Random Forest",
       "fitur": "dasar",
-      "precision@3": 0.8719806763285025,
-      "hit@1": 0.782608695652174,
-      "ndcg@3": 0.8345052157780968,
+      "uji": "uji_DS",
+      "precision@3": 0.6804281345565748,
+      "hit@1": 0.6467889908256881,
+      "ndcg@3": 0.6620062915920842,
+      "top3_di_atas_budget": 0.08333333333333333,
+      "roc_auc": 0.7028024067301322,
+      "f1": 0.5155925155925156,
+      "param_terbaik": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      }
+    },
+    {
+      "data_latih": "AE",
+      "model": "Random Forest",
+      "fitur": "dasar",
+      "uji": "uji_AE",
+      "precision@3": 0.855072463768116,
+      "hit@1": 0.7971014492753623,
+      "ndcg@3": 0.8299100667665086,
       "top3_di_atas_budget": 0.1541666666666667,
-      "roc_auc": 0.8865609197674227,
-      "f1": 0.6927374301675978,
-      "cv_roc_auc": 0.9163617044802445,
+      "roc_auc": 0.8872362504323764,
+      "f1": 0.6963788300835655,
+      "param_terbaik": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      }
+    },
+    {
+      "data_latih": "AE",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_DS",
+      "precision@3": 0.6957186544342508,
+      "hit@1": 0.6834862385321101,
+      "ndcg@3": 0.688479133412366,
+      "top3_di_atas_budget": 0.0760233918128655,
+      "roc_auc": 0.7735622691508381,
+      "f1": 0.5491388044579534,
+      "param_terbaik": {
+        "max_depth": 6,
+        "min_samples_leaf": 1,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "AE",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.932367149758454,
+      "hit@1": 0.9420289855072463,
+      "ndcg@3": 0.928247043606759,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.9166543130569419,
+      "f1": 0.7403314917127072,
+      "param_terbaik": {
+        "max_depth": 6,
+        "min_samples_leaf": 1,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Logistic Regression",
+      "fitur": "dasar",
+      "uji": "uji_DS",
+      "precision@3": 0.5107033639143731,
+      "hit@1": 0.5091743119266054,
+      "ndcg@3": 0.48401089557645527,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.6443638772676534,
+      "f1": 0.2557077625570776,
+      "param_terbaik": {
+        "C": 1.0
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Logistic Regression",
+      "fitur": "dasar",
+      "uji": "uji_AE",
+      "precision@3": 0.5507246376811594,
+      "hit@1": 0.15942028985507245,
+      "ndcg@3": 0.41956811896898955,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.5924461794402991,
+      "f1": 0.09049773755656108,
+      "param_terbaik": {
+        "C": 1.0
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Logistic Regression",
+      "fitur": "rekayasa",
+      "uji": "uji_DS",
+      "precision@3": 0.7912844036697247,
+      "hit@1": 0.8119266055045872,
+      "ndcg@3": 0.7899052963276066,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.8750505939686544,
+      "f1": 0.6645702306079665,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Logistic Regression",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.9106280193236714,
+      "hit@1": 0.5652173913043478,
+      "ndcg@3": 0.7977391131988437,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.8650821103259706,
+      "f1": 0.6060606060606061,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Random Forest",
+      "fitur": "dasar",
+      "uji": "uji_DS",
+      "precision@3": 0.8983180428134556,
+      "hit@1": 0.9357798165137615,
+      "ndcg@3": 0.905172456288854,
+      "top3_di_atas_budget": 0.0760233918128655,
+      "roc_auc": 0.952438039404307,
+      "f1": 0.8364389233954451,
       "param_terbaik": {
         "max_depth": 10,
         "min_samples_leaf": 1,
@@ -71,19 +261,182 @@
       }
     },
     {
+      "data_latih": "DS",
       "model": "Random Forest",
-      "fitur": "rekayasa",
-      "precision@3": 0.9468599033816425,
-      "hit@1": 0.927536231884058,
-      "ndcg@3": 0.9285328068031673,
+      "fitur": "dasar",
+      "uji": "uji_AE",
+      "precision@3": 0.6400966183574879,
+      "hit@1": 0.4057971014492754,
+      "ndcg@3": 0.5692226702958505,
       "top3_di_atas_budget": 0.1416666666666667,
-      "roc_auc": 0.9106586944705243,
-      "f1": 0.7403314917127072,
-      "cv_roc_auc": 0.9408756808296397,
+      "roc_auc": 0.7691357414636556,
+      "f1": 0.5412541254125413,
       "param_terbaik": {
-        "max_depth": 6,
+        "max_depth": 10,
         "min_samples_leaf": 1,
         "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_DS",
+      "precision@3": 0.9097859327217125,
+      "hit@1": 0.9311926605504587,
+      "ndcg@3": 0.9134755513632965,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.9648709967238704,
+      "f1": 0.8399592252803262,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.8454106280193237,
+      "hit@1": 0.5652173913043478,
+      "ndcg@3": 0.7604519359375945,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.8755744428522014,
+      "f1": 0.6845637583892618,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Logistic Regression",
+      "fitur": "dasar",
+      "uji": "uji_DS",
+      "precision@3": 0.5107033639143731,
+      "hit@1": 0.44036697247706424,
+      "ndcg@3": 0.47727401675703746,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.6295368950277247,
+      "f1": 0.24411764705882352,
+      "param_terbaik": {
+        "C": 1.0
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Logistic Regression",
+      "fitur": "dasar",
+      "uji": "uji_AE",
+      "precision@3": 0.5507246376811594,
+      "hit@1": 0.5362318840579711,
+      "ndcg@3": 0.5491050106217041,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.6515787913228245,
+      "f1": 0.4028268551236749,
+      "param_terbaik": {
+        "C": 1.0
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Logistic Regression",
+      "fitur": "rekayasa",
+      "uji": "uji_DS",
+      "precision@3": 0.7928134556574923,
+      "hit@1": 0.7110091743119266,
+      "ndcg@3": 0.7674234203046321,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.8626103765280285,
+      "f1": 0.6513486513486514,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Logistic Regression",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.9106280193236714,
+      "hit@1": 0.9130434782608695,
+      "ndcg@3": 0.9043221085551632,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.9345917543772957,
+      "f1": 0.7374301675977654,
+      "param_terbaik": {
+        "C": 10.0
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Random Forest",
+      "fitur": "dasar",
+      "uji": "uji_DS",
+      "precision@3": 0.8730886850152905,
+      "hit@1": 0.9128440366972477,
+      "ndcg@3": 0.8821532016122137,
+      "top3_di_atas_budget": 0.08040935672514621,
+      "roc_auc": 0.940037752629525,
+      "f1": 0.7871657754010695,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Random Forest",
+      "fitur": "dasar",
+      "uji": "uji_AE",
+      "precision@3": 0.8115942028985508,
+      "hit@1": 0.7101449275362319,
+      "ndcg@3": 0.7747777976559529,
+      "top3_di_atas_budget": 0.1541666666666667,
+      "roc_auc": 0.8920953369241158,
+      "f1": 0.7017543859649122,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_DS",
+      "precision@3": 0.8860856269113151,
+      "hit@1": 0.9128440366972477,
+      "ndcg@3": 0.8937746173073952,
+      "top3_di_atas_budget": 0.07017543859649122,
+      "roc_auc": 0.9473396193881533,
+      "f1": 0.7971311475409836,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      }
+    },
+    {
+      "data_latih": "DS+AE",
+      "model": "Random Forest",
+      "fitur": "rekayasa",
+      "uji": "uji_AE",
+      "precision@3": 0.8647342995169082,
+      "hit@1": 0.782608695652174,
+      "ndcg@3": 0.8278714050749872,
+      "top3_di_atas_budget": 0.1416666666666667,
+      "roc_auc": 0.916637841577309,
+      "f1": 0.7492957746478873,
+      "param_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
       }
     }
   ]

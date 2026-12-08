@@ -1,0 +1,25 @@
+id,topik,isi,sumber
+K01,Harga digicam,"Harga sewa digicam per 24 jam: Canon IXUS 230 HS Rp45.000, Canon IXUS 125 HS Rp45.000, Nikon Coolpix S6400 Rp45.000, dan Sony Cyber-shot DSC-W810 Rp40.000. Digicam tidak punya paket 6 jam.",pricelist Oldvibescam
+K02,Harga mirrorless,"Harga sewa kamera mirrorless Canon EOS M10 dan Fujifilm X-A3: Rp50.000 untuk 6 jam atau Rp90.000 untuk 1 hari (24 jam).",pricelist Oldvibescam
+K03,Harga Instax dan paket,"Sewa Fujifilm Instax Mini Evo Rp50.000 per hari. Ada paket bundling Instax Mini Evo + paper Instax isi 10 hanya Rp175.000.",pricelist Oldvibescam
+K04,Paper Instax dan cetak,"Harga paper Instax isi 10 Rp135.000, paper satuan Rp13.500 per lembar. Jasa cetak polaroid Rp15.000 per lembar, pasti dapat diskon kalau mencetak lebih dari 10 lembar.",pricelist Oldvibescam
+K05,Sewa beberapa hari,"Sewa lebih dari satu hari dihitung harga per hari dikali jumlah hari. Saat ini tidak ada diskon atau potongan untuk sewa beberapa hari.",keputusan pemilik
+K06,Syarat sewa,"Syarat sewa: penyewa wajib menyerahkan KTP atau SIM sebagai jaminan selama masa sewa.",syarat sewa Oldvibescam
+K07,Syarat untuk pelajar,"Kalau belum punya KTP atau SIM, boleh memakai KTP orang tua atau orang terdekat sebagai jaminan, tetapi tetap wajib melampirkan kartu pelajar atau KIA.",syarat sewa Oldvibescam
+K08,Denda keterlambatan,"Keterlambatan mengembalikan kamera di luar jam yang sudah disepakati kena denda Rp10.000 setiap 2 jam keterlambatan.",syarat sewa Oldvibescam
+K09,Kerusakan kamera,"Kamera harus dikembalikan dalam kondisi seperti saat diambil. Jika ada kerusakan, penyewa dikenakan denda sesuai tingkat kerusakan.",syarat sewa Oldvibescam
+K10,Cara sewa,"Cara sewa: pilih kamera dan tanggal lalu pesan lewat website Oldvibescam ini, atau hubungi admin lewat WhatsApp atau DM Instagram @oldvibescam (nomor WhatsApp admin ada di bio Instagram).",cara order Oldvibescam
+K11,Jumlah unit Canon M10,"Canon EOS M10 tersedia 2 unit, warna putih dan warna hitam.",halaman booking Oldvibescam
+K12,Daftar kamera,"Kamera yang disewakan Oldvibescam: mirrorless Canon EOS M10 dan Fujifilm X-A3; digicam Canon IXUS 230 HS, Canon IXUS 125 HS, Nikon Coolpix S6400, dan Sony Cyber-shot DSC-W810; serta kamera instan Fujifilm Instax Mini Evo.",pricelist Oldvibescam
+K13,Digicam vs mirrorless,"Bedanya: digicam ringan, gampang dipakai, dan warnanya khas foto jadul atau Y2K. Mirrorless punya sensor lebih besar sehingga foto lebih tajam dan bisa bokeh, lensanya bisa diganti, cocok untuk yang ingin hasil jernih.",spesifikasi publik
+K14,Canon EOS M10,"Canon EOS M10 adalah mirrorless 18 MP. Layarnya bisa diputar ke depan untuk selfie dan rekam konten, cocok untuk wisuda dan bikin konten.",spesifikasi publik
+K15,Fujifilm X-A3,"Fujifilm X-A3 adalah mirrorless 24 MP dengan warna khas Fujifilm. Layarnya bisa diputar ke depan untuk selfie, cocok untuk yang ingin hasil tajam dan detail.",spesifikasi publik
+K16,Canon IXUS 230 HS,"Canon IXUS 230 HS adalah digicam 12 MP dengan zoom optik 8x. Ringkas dan cocok untuk nuansa Y2K, juga enak dibawa ke konser.",spesifikasi publik
+K17,Canon IXUS 125 HS,"Canon IXUS 125 HS adalah digicam 16 MP dengan zoom optik 5x, ringan dan mudah dipakai pemula.",spesifikasi publik
+K18,Nikon Coolpix S6400,"Nikon Coolpix S6400 adalah digicam 16 MP dengan zoom optik 12x dan layar sentuh. Zoom-nya paling jauh di antara kamera Oldvibescam, enak untuk memotret objek yang jauh.",spesifikasi publik
+K19,Sony Cyber-shot DSC-W810,"Sony Cyber-shot DSC-W810 adalah digicam 20 MP dengan zoom optik 6x. Ini pilihan paling hemat, Rp40.000 per hari.",spesifikasi publik
+K20,Fujifilm Instax Mini Evo,"Fujifilm Instax Mini Evo adalah kamera instan hybrid yang bisa langsung mencetak foto ukuran mini. Untuk mencetak foto dibutuhkan paper Instax.",spesifikasi publik
+K21,Paket 6 jam,"Paket sewa 6 jam hanya ada untuk kamera mirrorless, yaitu Canon EOS M10 dan Fujifilm X-A3. Digicam dan Instax disewa per 24 jam.",pricelist Oldvibescam
+K22,Tips baterai,"Tips: ambil kamera dengan baterai penuh dan matikan saat tidak dipakai. Di tempat dingin seperti gunung baterai lebih cepat habis, jadi simpan kamera di saku jaket.",tips umum (tim AE)
+K23,Tips foto Y2K,"Tips nuansa Y2K: nyalakan flash digicam saat memotret malam hari atau di dalam ruangan supaya hasilnya khas foto jadul.",tips umum (tim AE)
+K24,Bantuan rekomendasi,"Asisten Oldvibescam bisa membantu memilih kamera sesuai acara, gaya foto, durasi sewa, dan budget kakak.",tim AE

@@ -1,4 +1,4 @@
-# Untuk training, membuat data, dan pengujian
+# Untuk training, membuat data, pengujian, dan notebook
 -r requirements.txt
 openpyxl==3.1.5
 tabulate==0.10.0
@@ -8,3 +8,5 @@ matplotlib==3.11.2
 nbformat
 nbclient
 ipykernel
+# Opsional: hanya jika ingin LLM_PROVIDER=anthropic (Claude, berbayar)
+# anthropic==2.16.0

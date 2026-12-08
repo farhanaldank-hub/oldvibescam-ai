@@ -19,7 +19,8 @@ KEYWORDS = {
     "gaya": {
         "instan": ["instan", "instant", "cetak", "print", "polaroid", "instax"],
         "vintage": ["vintage", "jadul", "y2k", "retro", "aesthetic", "estetik", "digicam", "flash", "jaman dulu"],
-        "jernih": ["jernih", "tajam", "hd", "detail", "profesional", "bokeh", "blur", "bagus banget", "mirrorless"],
+        "jernih": ["jernih", "tajam", "tajem", "bening", "hd", "detail", "profesional", "bokeh", "blur", "bagus banget",
+                   "mirrorless"],
     },
     "pengalaman": {
         "pemula": ["pemula", "baru pertama", "belum pernah", "awam", "gak ngerti", "nggak ngerti", "ga ngerti", "newbie"],
@@ -58,7 +59,7 @@ def parse_durasi(text: str) -> str | None:
     m = re.search(r"(\d+)\s*hari", text)
     if m:
         return f"{min(max(int(m.group(1)), 1), 3)}_hari"
-    if re.search(r"sehari|seharian|satu hari|full day|24 jam", text):
+    if re.search(r"sehari(?![- ]?hari)|seharian|satu hari|full day|24 jam", text):
         return "1_hari"
     if re.search(r"dua hari|weekend|akhir pekan", text):
         return "2_hari"
@@ -69,15 +70,21 @@ CAMERA_WORDS = ["kamera", "camera", "cam", "sewa", "rent", "rental", "foto", "fo
                 "mirrorless", "instax", "polaroid", "canon", "fuji", "fujifilm", "sony", "nikon", "ixus", "lensa"]
 
 
-def parse_need(text: str) -> dict:
+def parse_fields(text: str) -> dict:
+    """Ambil field kebutuhan dari teks tanpa menilai konteks (dipakai juga oleh asisten chat)."""
     t = text.lower()
-    hasil = {
+    return {
         "acara": _match(t, KEYWORDS["acara"]),
         "gaya": _match(t, KEYWORDS["gaya"]),
         "pengalaman": _match(t, KEYWORDS["pengalaman"]),
         "durasi": parse_durasi(t),
         "budget": parse_budget(t),
     }
+
+
+def parse_need(text: str) -> dict:
+    t = text.lower()
+    hasil = parse_fields(text)
     ada_kata_kamera = any(re.search(rf"(?<!\w){w}", t) for w in CAMERA_WORDS)
     sinyal = any(hasil[k] for k in ("acara", "gaya", "pengalaman", "durasi"))
     hasil["di_luar_konteks"] = not (ada_kata_kamera or sinyal)

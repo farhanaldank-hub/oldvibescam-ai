@@ -23,11 +23,11 @@ NEED_CAT = ["acara", "gaya", "pengalaman", "durasi"]
 CAM_CAT = ["tipe"]
 BASE_NUM = [
     "budget", "harga_total", "resolusi_mp", "sensor_besar", "lensa_ganti",
-    "cetak_instan", "layar_selfie", "ramah_pemula", "tampilan_vintage", "popularitas",
+    "cetak_instan", "layar_selfie", "ramah_pemula", "tampilan_vintage", "popularitas", "zoom_optik",
 ]
 ENGINEERED_NUM = [
     "rasio_harga_budget", "dalam_budget", "cocok_gaya", "cocok_pemula",
-    "mahir_lensa_ganti", "konten_selfie",
+    "mahir_lensa_ganti", "konten_selfie", "konser_zoom",
 ]
 
 FEATURE_SETS = {
@@ -43,6 +43,8 @@ def load_catalog(path: Path = CATALOG_PATH, popularity_path: Path = POPULARITY_P
     # Resolusi yang belum diketahui (mis. Nikon Coolpix) diisi median digicam; tandai di README.
     med = cat.loc[cat.tipe == "digicam", "resolusi_mp"].median()
     cat["resolusi_mp"] = cat["resolusi_mp"].fillna(med)
+    if "zoom_optik" not in cat:
+        cat["zoom_optik"] = 1.0
     if popularity_path.exists():
         pop = pd.read_csv(popularity_path)[["camera_id", "popularitas"]]
         cat = cat.merge(pop, on="camera_id", how="left")
@@ -92,6 +94,8 @@ def build_pairs(needs: pd.DataFrame, catalog: pd.DataFrame) -> pd.DataFrame:
     pairs["cocok_pemula"] = ((pairs.pengalaman == "pemula") & (pairs.ramah_pemula == 1)).astype(int)
     pairs["mahir_lensa_ganti"] = ((pairs.pengalaman == "mahir") & (pairs.lensa_ganti == 1)).astype(int)
     pairs["konten_selfie"] = ((pairs.acara == "konten") & (pairs.layar_selfie == 1)).astype(int)
+    # Konser: panggung jauh -> zoom optik penting (usulan kolom zoom dari DS, cameras.csv)
+    pairs["konser_zoom"] = np.where(pairs.acara == "konser", pairs["zoom_optik"].astype(float), 0.0)
     return pairs
 
 

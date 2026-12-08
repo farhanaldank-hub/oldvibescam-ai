@@ -1,0 +1,33 @@
+{
+  "version": "intent-b-20261207",
+  "terpilih": "B: TF-IDF karakter + LogReg",
+  "hasil": [
+    {
+      "model": "A: TF-IDF kata + LogReg",
+      "cv_macro_f1_sintetis": 0.9902587383396158,
+      "macro_f1_uji_manual": 0.8888147324187369,
+      "akurasi_uji_manual": 0.8888888888888888,
+      "param_terbaik": {
+        "C": 20
+      }
+    },
+    {
+      "model": "B: TF-IDF karakter + LogReg",
+      "cv_macro_f1_sintetis": 0.9958278993373483,
+      "macro_f1_uji_manual": 0.9440489432703002,
+      "akurasi_uji_manual": 0.9444444444444444,
+      "param_terbaik": {
+        "C": 20
+      }
+    },
+    {
+      "model": "C: kata+karakter + LinearSVC",
+      "cv_macro_f1_sintetis": 0.9986105080330004,
+      "macro_f1_uji_manual": 0.9105867189293217,
+      "akurasi_uji_manual": 0.9111111111111111,
+      "param_terbaik": {
+        "C": 0.5
+      }
+    }
+  ]
+}

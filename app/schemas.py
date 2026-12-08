@@ -76,6 +76,64 @@ class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     model_loaded: bool
     model_version: Optional[str]
+    intent_model_version: Optional[str] = None
+    rag_backend: Optional[str] = None
     llm_provider: str
     llm_configured: bool
     prompt_version: str
+
+
+# ------------------------------------------------------------------ intent & chat
+Intent = Literal["sapaan", "tanya_info", "minta_rekomendasi", "cek_jadwal", "keluhan", "di_luar_konteks"]
+FieldKebutuhan = Literal["acara", "gaya", "pengalaman", "durasi", "budget"]
+
+
+class IntentRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example": {"text": "ada paket instax sama paper?"}})
+    text: str = Field(min_length=1, max_length=500)
+
+
+class IntentResponse(BaseModel):
+    intent: Intent
+    confidence: float
+    semua: dict[str, float]
+    model_version: str
+
+
+class Giliran(BaseModel):
+    peran: Literal["customer", "asisten"]
+    teks: str = Field(max_length=1000)
+
+
+class KonteksChat(BaseModel):
+    """Status percakapan. Website menyimpan objek ini dari respons dan mengirimkannya lagi di pesan berikutnya."""
+    kebutuhan: KebutuhanParsial = Field(default_factory=KebutuhanParsial)
+    menunggu: Optional[FieldKebutuhan] = Field(default=None, description="Field yang sedang ditanyakan asisten")
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example": {
+        "pesan": "kak mau sewa kamera buat wisuda, budget 100rb",
+        "riwayat": [],
+        "konteks": None,
+        "available_ids": None}})
+    pesan: str = Field(min_length=1, max_length=500)
+    riwayat: list[Giliran] = Field(default_factory=list, max_length=10,
+                                   description="Maks. 10 giliran terakhir, untuk konteks jawaban")
+    konteks: Optional[KonteksChat] = None
+    available_ids: Optional[list[str]] = Field(default=None, max_length=50,
+                                               description="camera_id yang kosong di tanggal pilihan (diisi FS bila ada)")
+
+
+class ChatResponse(BaseModel):
+    balasan: str
+    intent: Intent
+    confidence: float
+    aksi: Literal["none", "minta_info", "tampilkan_rekomendasi", "pilih_tanggal", "teruskan_ke_admin"]
+    saran_balasan: list[str] = Field(default_factory=list, description="Tombol balasan cepat yang bisa ditampilkan")
+    rekomendasi: list[Rekomendasi] = Field(default_factory=list)
+    referensi: list[str] = Field(default_factory=list, description="ID dokumen pengetahuan yang dipakai (RAG)")
+    konteks: KonteksChat
+    di_luar_konteks: bool = False
+    sumber_jawaban: Literal["llm", "template"]
+    model_version: str

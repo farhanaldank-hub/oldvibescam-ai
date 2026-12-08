@@ -1,8 +1,10 @@
 """Lapisan LLM (fitur Gen AI berbasis API proprietary).
 
-Peran LLM dibatasi pada dua hal:
+Peran LLM dibatasi pada:
 1. parse_need  : memahami kalimat bebas customer -> kebutuhan terstruktur
 2. explain     : menulis alasan rekomendasi dalam bahasa yang ramah
+3. embed       : model embedding untuk RAG (Gemini)
+4. answer_rag  : menjawab pertanyaan info toko HANYA dari dokumen yang ditemukan RAG
 
 Ranking kamera TIDAK dilakukan oleh LLM, melainkan oleh model yang dilatih sendiri
 (sesuai larangan Main Quest: API tidak boleh menggantikan model buatan tim).
@@ -18,9 +20,10 @@ import logging
 import os
 import re
 
+import numpy as np
 from pydantic import ValidationError
 
-from app.prompts import EXPLAIN_SYSTEM, PARSE_SYSTEM
+from app.prompts import EXPLAIN_SYSTEM, PARSE_SYSTEM, RAG_SYSTEM
 from app.schemas import KebutuhanParsial
 
 log = logging.getLogger("llm")
@@ -39,17 +42,20 @@ def _extract_json(text: str) -> dict | None:
 class LLMClient:
     def __init__(self) -> None:
         self.provider = os.getenv("LLM_PROVIDER", "gemini").lower()
-        self.timeout_s = float(os.getenv("LLM_TIMEOUT_S", "8"))
+        self.timeout_s = float(os.getenv("LLM_TIMEOUT_S", "15"))
         self._client = None
         try:
             if self.provider == "gemini" and os.getenv("GEMINI_API_KEY"):
                 from google import genai
                 from google.genai import types
                 self._types = types
-                self.model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+                self.model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+                self.embed_model = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
+                self.embed_dim = int(os.getenv("GEMINI_EMBED_DIM", "768"))
                 self._client = genai.Client(
                     api_key=os.environ["GEMINI_API_KEY"],
-                    http_options=types.HttpOptions(timeout=int(self.timeout_s * 1000)))
+                    # Gemini API menolak batas waktu < 10 detik
+                    http_options=types.HttpOptions(timeout=int(max(self.timeout_s, 10) * 1000)))
             elif self.provider == "anthropic" and os.getenv("ANTHROPIC_API_KEY"):
                 import anthropic
                 self.model = os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5")
@@ -109,3 +115,29 @@ class LLMClient:
             log.warning("Output explain LLM tidak lengkap")
             return None
         return {k: v[:300] for k, v in out.items()}
+
+    def embed(self, texts: list[str], task: str = "RETRIEVAL_QUERY") -> np.ndarray | None:
+        """Vektor embedding Gemini (task: RETRIEVAL_DOCUMENT / RETRIEVAL_QUERY), atau None jika gagal."""
+        if not self._client or self.provider != "gemini":
+            return None
+        try:
+            resp = self._client.models.embed_content(
+                model=self.embed_model, contents=texts,
+                config=self._types.EmbedContentConfig(task_type=task, output_dimensionality=self.embed_dim))
+            return np.array([e.values for e in resp.embeddings], dtype="float32")
+        except Exception as exc:
+            log.warning("Embedding gagal (%s): %s", type(exc).__name__, exc)
+            return None
+
+    def answer_rag(self, question: str, docs: list[dict], history: list[dict] | None = None) -> dict | None:
+        """Jawab pertanyaan customer hanya dari dokumen RAG. Kembalikan {"jawaban", "dipakai"} atau None."""
+        payload = {"riwayat_singkat": (history or [])[-4:], "pertanyaan": question,
+                   "dokumen": [{"id": d["id"], "isi": d["isi"]} for d in docs]}
+        raw = self._generate(RAG_SYSTEM, f"Data: {json.dumps(payload, ensure_ascii=False)}\nJSON:", max_tokens=400)
+        data = _extract_json(raw) if raw else None
+        if not data or not str(data.get("jawaban", "")).strip():
+            return None
+        valid_ids = {d["id"] for d in docs}
+        dipakai = [i for i in data.get("dipakai", []) if i in valid_ids]
+        return {"jawaban": str(data["jawaban"]).strip()[:600], "dipakai": dipakai,
+                "tidak_ada_info": bool(data.get("tidak_ada_info", False))}
